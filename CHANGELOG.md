@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.6.8 - Add in URI reports into onyx_analysis s3 upload
+
+### Fixed
+- Updated report handling to recognize all S3 HTML reports found.
+- Preserved a single report URI unchanged.
+- Combined multiple report URIs into a comma-separated string.
+- Added unit test coverage for single, multiple, and missing report scenarios.
+---
+---
+
 ## v0.6.7 - HotFix for swapping args in function call
 
 ### Fixed
