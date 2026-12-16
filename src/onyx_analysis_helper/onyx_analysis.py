@@ -285,7 +285,7 @@ def write_s3_locations_to_json(
         if uri.lower().endswith(".html")
     ]
     if report_uris:
-        onyx_analysis.reports =  (
+        onyx_analysis.report =  (
             report_uris[0] if len(report_uris) == 1 else ", ".join(report_uris)
         )
     # Write s3 locations to onyx analysis json
