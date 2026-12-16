@@ -232,4 +232,4 @@ def test_write_s3_locations_to_json_includes_report_uris(
     with Path.open(s3_json_file) as file:
         s3_json = json.load(file)
 
-    assert s3_json["reports"] == expected_reports
+    assert s3_json["report"] == expected_reports
