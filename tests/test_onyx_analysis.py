@@ -200,3 +200,36 @@ def test_add_orange_box_version_to_json_already_there_different_version(tmp_path
 
     assert "Will not update" in caplog.text
     print(caplog.text)
+
+@pytest.mark.parametrize(
+    ("report_uris", "expected_reports"),
+    [
+        (
+            ["s3://testbucket/ID-1234/report.html"],
+            "s3://testbucket/ID-1234/report.html",
+        ),
+        (
+            [
+                "s3://testbucket/ID-1234/report.html",
+                "s3://testbucket/ID-1234/summary.HTML",
+            ],
+            "s3://testbucket/ID-1234/report.html, "
+            "s3://testbucket/ID-1234/summary.HTML",
+        ),
+    ],
+)
+def test_write_s3_locations_to_json_includes_report_uris(
+    s3_file_list, output_file_path, report_uris, expected_reports
+):
+    s3_json_file = oas.write_s3_locations_to_json(
+        s3_file_list + report_uris,
+        "ID-1234",
+        "testbucket",
+        output_file_path,
+        "ID-123456789",
+    )
+
+    with Path.open(s3_json_file) as file:
+        s3_json = json.load(file)
+
+    assert s3_json["report"] == expected_reports
